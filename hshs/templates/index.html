@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamWealth Planner – AI-Powered Investment Planning</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <!-- Inline script for immediate button functionality - v2.0 -->
+    <script>
+        // Global scroll function - available immediately
+        function goToSection(id) {
+            console.log('🎯 goToSection v2.0 called with id:', id);
+            const element = document.getElementById(id);
+            if (!element) {
+                console.error('❌ Element not found:', id);
+                alert('Section not found: ' + id);
+                return;
+            }
+            
+            console.log('✅ Element found:', element);
+            const navHeight = 80;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+            
+            console.log('📍 Scrolling to position:', offsetPosition);
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Verify function is loaded
+        console.log('✅ goToSection v2.0 function loaded and ready at ' + new Date().toLocaleTimeString());
+        
+        // Test on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ DOM fully loaded - goToSection is available');
+        });
+    </script>
+    
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span>DreamWealth Planner</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#planner" class="nav-link">Plan</a></li>
+                    <li><a href="#market" class="nav-link">Market</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Plan Your Financial Future with AI</h1>
+                <p class="hero-subtitle">DreamWealth uses intelligent agents to create personalized investment strategies</p>
+            </div>
+            <div class="hero-cards">
+                <a href="#planner">
+                    <div class="stat-card hero-card-1">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Intelligent Planning</h3>
+                        <p>AI-powered analysis for your goals</p>
+                    </div>
+                </a>
+                <a href="#market">
+                    <div class="stat-card hero-card-2">
+                        <i class="fas fa-database"></i>
+                        <h3>Real Market Data</h3>
+                        <p>Live equity, debt & gold prices</p>
+                    </div>
+                </a>
+                <a href="#planner">
+                    <div class="stat-card hero-card-3">
+                        <i class="fas fa-robot"></i>
+                        <h3>Agent-Based Advice</h3>
+                        <p>Multiple AI agents collaborate</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Market Data Section -->
+        <section id="market" class="market-section">
+            <h2>Market Overview</h2>
+            <div id="market-loader" class="loader"></div>
+            <div id="market-data" class="market-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Planner Section -->
+        <section id="planner" class="planner-section">
+            <h2>Create Your Investment Plan</h2>
+            
+                <!-- Input Form -->
+                <div class="form-card">
+                    <h3>Tell Us About Your Goals</h3>
+                    <form id="plannerForm" class="form-group">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Your Name</label>
+                                <input type="text" id="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Email (Optional)</label>
+                                <input type="email" id="email" placeholder="your@email.com">
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Investment Goal</label>
+                            <select id="goalSelect" onchange="toggleCustomGoal()">
+                                <option value="Home Purchase">🏠 Home Purchase</option>
+                                <option value="Education">🎓 Education</option>
+                                <option value="Retirement">🌴 Retirement</option>
+                                <option value="General Wealth Building">💰 General Wealth Building</option>
+                                <option value="Business Fund">💼 Business Fund</option>
+                                <option value="Marriage">💍 Marriage</option>
+                                <option value="Dream Vacation">✈️ Dream Vacation</option>
+                                <option value="Emergency Fund">🆘 Emergency Fund</option>
+                                <option value="custom">✏️ Custom Goal (Type Your Own)</option>
+                            </select>
+                            <input type="text" id="customGoal" placeholder="Enter your custom goal" style="display: none; margin-top: 0.75rem;">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>
+                                    Target Amount (₹) 
+                                    <span style="color: var(--text-lighter); font-weight: 400; font-size: 0.85rem;">
+                                        (Your financial goal)
+                                    </span>
+                                </label>
+                                <input type="number" id="target" value="1000000" min="100000" step="100000" required>
+                                <small style="color: var(--text-lighter); margin-top: 0.5rem; display: block;">
+                                    💡 Tip: ₹10L for car, ₹50L+ for home, ₹1Cr+ for retirement
+                                </small>
+                            </div>
+                            <div class="form-field">
+                                <label>
+                                    Time Horizon (Years)
+                                    <span style="color: var(--text-lighter); font-weight: 400; font-size: 0.85rem;">
+                                        (Investment duration)
+                                    </span>
+                                </label>
+                                <input type="number" id="years" value="10" min="1" max="50" required>
+                                <small style="color: var(--text-lighter); margin-top: 0.5rem; display: block;">
+                                    ⏰ Longer duration = More growth potential
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>
+                                    Current Investment (₹)
+                                    <span style="color: var(--text-lighter); font-weight: 400; font-size: 0.85rem;">
+                                        (Lump sum available now)
+                                    </span>
+                                </label>
+                                <input type="number" id="current" value="0" min="0" step="10000">
+                                <small style="color: var(--text-lighter); margin-top: 0.5rem; display: block;">
+                                    💰 Enter 0 if starting fresh
+                                </small>
+                            </div>
+                            <div class="form-field">
+                                <label>
+                                    Risk Tolerance
+                                    <span style="color: var(--text-lighter); font-weight: 400; font-size: 0.85rem;">
+                                        (Your comfort with volatility)
+                                    </span>
+                                </label>
+                                <div class="risk-slider-container">
+                                    <input type="range" id="risk" min="1" max="10" value="5" class="risk-slider">
+                                    <span id="riskValue" class="risk-value">5</span>
+                                </div>
+                                <div class="risk-labels">
+                                    <span>Conservative</span>
+                                    <span>Moderate</span>
+                                    <span>Aggressive</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">Generate Investment Plan</button>
+                    </form>
+                
+
+                <!-- Results Card -->
+                <div id="resultsCard" class="results-card hidden">
+                    <h3>Your Personalized Investment Plan</h3>
+                    
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <h4>Monthly Investment Required</h4>
+                            <p class="result-value" id="monthlyResult">₹0</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Success Probability</h4>
+                            <p class="result-value" id="successResult">0%</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Expected Return (Annual)</h4>
+                            <p class="result-value" id="returnResult">0%</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Expected Volatility</h4>
+                            <p class="result-value" id="volatilityResult">0%</p>
+                        </div>
+                    </div>
+
+                    <div class="allocation-container">
+                        <h4>Asset Allocation</h4>
+                        <div style="position: relative; width: 300px; height: 300px; margin: 0 auto;">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="simulation-container">
+                        <h4>Monte Carlo Simulation (4000 runs)</h4>
+                        <div style="position: relative; width: 100%; height: 300px;">
+                            <canvas id="simulationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="results-details">
+                        <h4>Wealth Distribution (₹)</h4>
+                        <div class="percentile-grid">
+                            <div class="percentile-item">
+                                <span class="percentile-label">5th Percentile</span>
+                                <span class="percentile-value" id="p5Result">₹0</span>
+                            </div>
+                            <div class="percentile-item">
+                                <span class="percentile-label">25th Percentile</span>
+                                <span class="percentile-value" id="p25Result">₹0</span>
+                            </div>
+                            <div class="percentile-item">
+                                <span class="percentile-label">Median (50th)</span>
+                                <span class="percentile-value" id="medianResult">₹0</span>
+                            </div>
+                            <div class="percentile-item">
+                                <span class="percentile-label">75th Percentile</span>
+                                <span class="percentile-value" id="p75Result">₹0</span>
+                            </div>
+                            <div class="percentile-item">
+                                <span class="percentile-label">90th Percentile</span>
+                                <span class="percentile-value" id="p90Result">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="recommendationsCard" class="recommendations-card">
+                        <!-- Quick Summary Panel -->
+                        <div id="quickSummary" class="quick-summary" style="display: none;">
+                            <h4><i class="fas fa-chart-pie"></i> Investment Plan Summary</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <div class="summary-label">Monthly Investment</div>
+                                    <div class="summary-value" id="summaryMonthly">₹0</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Time Horizon</div>
+                                    <div class="summary-value" id="summaryYears">0 years</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Success Rate</div>
+                                    <div class="summary-value" id="summarySuccess">0%</div>
+                                    <div class="summary-subvalue" id="summaryExpected"></div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Portfolio Strategy</div>
+                                    <div class="summary-value" id="summaryStrategy">Balanced</div>
+                                    <div class="summary-subvalue" id="summaryRisk"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin-top: 1.5rem;"><i class="fas fa-lightbulb"></i> AI-Powered Investment Recommendations</h4>
+                        
+                        <!-- Tabs Navigation -->
+                        <div class="recommendation-tabs">
+                            <button class="tab-button active" onclick="switchRecommendationTab('mutual-funds')">
+                                <i class="fas fa-chart-line"></i> Mutual Funds
+                            </button>
+                            <button class="tab-button" onclick="switchRecommendationTab('stocks')">
+                                <i class="fas fa-chart-bar"></i> Stocks
+                            </button>
+                            <button class="tab-button" onclick="switchRecommendationTab('optimal')">
+                                <i class="fas fa-trophy"></i> Optimal Portfolio
+                            </button>
+                        </div>
+
+                        <!-- Tab Contents -->
+                        <div id="mutual-funds-tab" class="tab-content active">
+                            <div class="tab-header">
+                                <h5><i class="fas fa-balance-scale"></i> Mutual Fund Portfolio (100%)</h5>
+                                <p>Traditional mutual fund allocation for steady growth</p>
+                            </div>
+                            <div id="mutualFundsList"></div>
+                        </div>
+
+                        <div id="stocks-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h5><i class="fas fa-chart-line"></i> Direct Equity Portfolio (100%)</h5>
+                                <p>Individual stocks with ROE, Sharpe Ratio & P/E metrics</p>
+                            </div>
+                            <div id="stocksList"></div>
+                        </div>
+
+                        <div id="optimal-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h5><i class="fas fa-trophy"></i> Optimal Hybrid Portfolio</h5>
+                                <p>AI-recommended mix of mutual funds and stocks</p>
+                            </div>
+                            <div id="optimalAllocation" class="allocation-summary"></div>
+                            <div class="optimal-sections">
+                                <div class="optimal-section">
+                                    <h6><i class="fas fa-chart-pie"></i> Mutual Funds</h6>
+                                    <div id="optimalFundsList"></div>
+                                </div>
+                                <div class="optimal-section">
+                                    <h6><i class="fas fa-stocks"></i> Stocks</h6>
+                                    <div id="optimalStocksList"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" onclick="downloadPlan()">
+                        <i class="fas fa-download"></i> Download Complete Plan
+                    </button>
+                </div>
+
+                <!-- AI Insights Section - Below Recommendations -->
+                <div id="insightsCard" class="card" style="display: none; margin-top: 2rem;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-brain"></i> AI Financial Insights</h3>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.95rem; opacity: 0.9;">Personalized explanation of your investment strategy</p>
+                    </div>
+                    <div id="insightsContent" class="insights-content">
+                        <div class="spinner"></div>
+                        <p>AI is analyzing your investment plan...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DreamWealth Planner</h4>
+                    <p>AI-powered investment planning for your financial future</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#planner">Planner</a></li>
+                        <li><a href="#funds">Funds</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Disclaimer</h4>
+                    <p>This is for informational purposes only. Not financial advice.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DreamWealth Planner. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="loadingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Creating your investment plan...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

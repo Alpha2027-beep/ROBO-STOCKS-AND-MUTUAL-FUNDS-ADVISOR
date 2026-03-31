@@ -1,0 +1,12 @@
+pymongo
+dnspython
+python-dotenv
+pandas
+numpy
+yfinance
+requests
+matplotlib
+flask
+flask-cors
+gunicorn
+openai
